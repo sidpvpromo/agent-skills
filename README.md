@@ -9,6 +9,8 @@ A skill is a folder with a `SKILL.md` file: a short description that tells the a
 | Skill | What it does |
 |---|---|
 | [session-notes](skills/session-notes/SKILL.md) | Turns a learning conversation — a one-off chat or one session of a longer plan — into a complete, structured record: every concept in its own module, the learner's misconceptions and how they were corrected, how their reasoning changed, open questions and, when the notes feed a handbook or study guide, what needs updating there. Built for preservation, not summary. |
+| [create-learning-plan](skills/create-learning-plan/SKILL.md) | A standard for authoring structured, multi-session learning plans: evidence-grounded scoping, domain-specific teaching lenses, chapters whose modules each open with a calibration question, and a lightweight resume file between sessions. Works alongside session-notes, and ships a Concept Index template for consistent terminology. |
+| [create-tradingview-watchlist](skills/create-tradingview-watchlist/SKILL.md) | Converts a list of NSE stocks with TradingView symbols (.xlsx, .xls or .csv), such as a TradingView stock-screener export, into a `.txt` watchlist that TradingView can import: exchange-prefixed, comma-separated, duplicates removed, source order kept, and split into parts above TradingView's 1,000-symbol limit. Includes a sample input. |
 
 ## Using a skill
 
