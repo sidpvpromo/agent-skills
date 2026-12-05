@@ -1,0 +1,9 @@
+# Operating-system and sync-client files
+desktop.ini
+Desktop.ini
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
