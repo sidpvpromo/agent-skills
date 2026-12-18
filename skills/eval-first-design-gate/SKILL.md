@@ -4,7 +4,7 @@ description: "Use when designing or finalizing a new multi-step workflow, pipeli
 license: Apache-2.0
 metadata:
   author: "Siddharth Shah"
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Eval-first design gate
@@ -50,6 +50,7 @@ The only place the classes are defined. The classes are this skill's own; how ea
 | **J** (judgement) | model | no | a label, a score, free-form output |
 
 - D needs well-defined rules **and** execution by code; a crisp rule applied by a model is E. D means reproducible, not correct.
+- A D rule can replace a judgement (e.g. a keyword list that assigns ticket categories). It stays D, but its unit test checks only that the code follows the rule, never whether the rule gives the answers careful people would give: before trusting it, check its outputs against blind human labels on a sample, and again when the rule changes or the inputs drift.
 - Output format (value, label, score, free-form) is a separate axis: it picks the metric, not the class.
 - A J step is itself an LLM judge running in production.
 
@@ -106,9 +107,9 @@ Every check answers reliability, validity or both (Vocabulary), in that order. R
 ### Check table
 | Class | Reliability: what is re-run · metric | Validity: reference by · compared by · metric | Re-check when |
 |---|---|---|---|
-| **D** | none (code is reproducible) | the spec · code · unit test pass/fail | every code change |
-| **E** | optional diagnostic: repeat runs (random vs systematic errors) | one careful person or a system of record · code · accuracy; precision + recall when "nothing found" is valid or several values can be returned | model change → re-run · input drift → refresh the Fixture |
-| **J**, label or score | **first:** the step, N× on identical inputs · flip rate + Fleiss' κ (no reference needed) | Gold: several blind labellers using the Rulebook · code · agreement % + confusion matrix + Cohen's κ (each item's mode verdict vs Gold); then adjudication | model change → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture |
+| **D** | none (code is reproducible) | the spec · code · unit test pass/fail; a rule that replaces a judgement: also blind human labels on a sample | every change to its code or config (that case: also input drift) |
+| **E** | optional diagnostic: repeat runs (random vs systematic errors) | one careful person or a system of record · code · accuracy; precision + recall when "nothing found" is valid or several values can be returned | Scorer change (model or prompt) → re-run · input drift → refresh the Fixture |
+| **J**, label or score | **first:** the step, N× on identical inputs · flip rate + Fleiss' κ (no reference needed) | Gold: several blind labellers using the Rulebook · code · agreement % + confusion matrix + Cohen's κ (each item's mode verdict vs Gold); then adjudication | Scorer change (model or prompt) → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture |
 | **J**, free-form | as above, on the grader's verdicts | blind human grades on a sample · a rubric grader, calibrated against those grades, turns each output into a verdict · the same metrics | as above |
 
 - **J starts with reliability** because its Gold is expensive and a reliability check needs no labels: a cheap first filter, never a sufficient one. Validity must follow.

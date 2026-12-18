@@ -45,7 +45,7 @@ Step 5 is D: its check is a unit test of the routing table, and its correctness 
 | Reliability — re-run N×: flip rate + Fleiss' κ (no labels) | Build later (order 1) | N: team to set (enough re-runs to see whether verdicts flip) | deferred |
 | Validity — mode vs Gold: agreement % + confusion matrix + Cohen's κ | Build later (order 2) | compared by code | deferred |
 | Adjudication — walk gaps; faithfulness sorts rulebook-gap vs model-error | Build later (order 3) | owner: team to name | deferred |
-- Inputs: ticket text (graded); order status (context); in-product: the customer's chosen category (graded hint, not the answer).  Eval question: does step 3 give the category that careful labellers give with Category guide v1?  Re-check when: model change → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
+- Inputs: ticket text (graded); order status (context); in-product: the customer's chosen category (graded hint, not the answer).  Eval question: does step 3 give the category that careful labellers give with Category guide v1?  Re-check when: Scorer change (model or prompt) → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
 
 ### Atom: Step 4, severity part (Assess severity) — class J (score) — rollup not-started
 | Part | Type | This step | Status |
@@ -58,8 +58,8 @@ Step 5 is D: its check is a unit test of the routing table, and its correctness 
 | Reliability — re-run N×: flip rate + Fleiss' κ (no labels) | Build later (order 1) | N: team to set (enough re-runs to see whether verdicts flip) | deferred |
 | Validity — mode vs Gold: agreement % + confusion matrix + Cohen's κ | Build later (order 2) | compared by code | deferred |
 | Adjudication — walk gaps; faithfulness sorts rulebook-gap vs model-error | Build later (order 3) | owner: team to name | deferred |
-- Inputs: ticket text (graded).  Eval question: does the step rate severity as careful labellers do with Severity rubric v1?  Re-check when: model change → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
-- The D parts of step 4 (reading the plan tier; the severity × plan-tier lookup) take a unit test, re-run on every code change. The plan tier as of ticket time is captured (§4).
+- Inputs: ticket text (graded).  Eval question: does the step rate severity as careful labellers do with Severity rubric v1?  Re-check when: Scorer change (model or prompt) → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
+- The D parts of step 4 (reading the plan tier; the severity × plan-tier lookup) take a unit test, re-run on every change to their code or config. The plan tier as of ticket time is captured (§4).
 
 ### Atom: Step 6 Draft KB reply — class J (free-form) — rollup blocked
 | Part | Type | This step | Status |
@@ -73,12 +73,12 @@ Step 5 is D: its check is a unit test of the routing table, and its correctness 
 | Reliability — re-run N×: flip rate + Fleiss' κ, on the grader's verdicts | Build later (order 1) | needs the grader | blocked |
 | Validity — mode vs Gold: agreement % + confusion matrix + Cohen's κ | Build later (order 2) | needs the grader and Gold | blocked |
 | Adjudication — walk gaps; faithfulness sorts rulebook-gap vs model-error | Build later (order 3) | needs the Rulebook | blocked |
-- Inputs: ticket text (graded); KB articles (graded).  Eval question: does the reply meet the reply criteria, once they are written?  Re-check when: model change → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
+- Inputs: ticket text (graded); KB articles (graded).  Eval question: does the reply meet the reply criteria, once they are written?  Re-check when: Scorer change (model or prompt) → re-run · Rulebook change → re-snapshot + re-run · input drift → refresh the Fixture.
 
 ### E checks
 | Step | Inputs (role) | WHAT (metric, why) | REFERENCE BY | COMPARED BY | WHEN | Status |
 |---|---|---|---|---|---|---|
-| 2 Extract order ID (email channel; the in-product channel too, until it is promoted, §5) | email body (graded); in-product Order ID field (graded) | accuracy, plus precision + recall because `none found` is a valid answer; weigh precision: a wrong order number is costly, a missed one is cheap | one careful person, or the order system | code | model change → re-run · input drift → refresh the Fixture | deferred |
+| 2 Extract order ID (email channel; the in-product channel too, until it is promoted, §5) | email body (graded); in-product Order ID field (graded) | accuracy, plus precision + recall because `none found` is a valid answer; weigh precision: a wrong order number is costly, a missed one is cheap | one careful person, or the order system | code | Scorer change (model or prompt) → re-run · input drift → refresh the Fixture | deferred |
 
 ## 3. End-to-end atom
 A few whole tickets, run through steps 1–7, are graded on whether the final category, priority and route are right. Fixture: a few whole-chain tickets (how many: team to set). Rulebook: Category guide v1, Severity rubric v1, the severity × plan-tier table and the routing table. Gold: final category, priority and route, labelled blind. Reliability + Validity on the final output; Adjudication on end-to-end gaps. Status: not started (deferred). Re-check when: as for J. The reply (step 6) joins once its Rulebook exists.
